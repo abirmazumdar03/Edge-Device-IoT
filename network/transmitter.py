@@ -12,7 +12,7 @@ def send_envelope(envelope: dict) -> dict:
     """
 
     response = requests.post(
-        url=SERVER_URL,
+        url=SERVER_URL, 
         json=envelope,
         timeout=5
     )
