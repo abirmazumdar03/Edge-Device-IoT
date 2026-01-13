@@ -19,8 +19,15 @@ def wrap_aes_key(aes_key: bytes, doctor_public_key: ECC.EccKey) -> dict:
     shared_secret = ephemeral_key.d * doctor_public_key.pointQ
 
     # Derive wrapping key
-    wrap_key = HKDF(
+    """wrap_key = HKDF(
         master=shared_secret.x.to_bytes(),
+        key_len=16,
+        salt=b"",
+        hashmod=SHA256
+    )"""
+    
+    wrap_key = HKDF(
+        master=shared_secret.x.to_bytes(32, 'big'), # Force 32-byte padding
         key_len=16,
         salt=b"",
         hashmod=SHA256
@@ -36,28 +43,5 @@ def wrap_aes_key(aes_key: bytes, doctor_public_key: ECC.EccKey) -> dict:
         "wrap_nonce": cipher.nonce,
         "wrap_tag": tag
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
