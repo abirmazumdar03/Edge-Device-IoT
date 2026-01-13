@@ -1,5 +1,10 @@
 # network/transmitter.py
 
+import os, sys
+from os.path import dirname, join, abspath
+parent_dir_path = abspath(join(dirname(__file__), '..'))
+sys.path.insert(0, parent_dir_path)
+
 import requests
 import json
 from config.device_config import SERVER_URL

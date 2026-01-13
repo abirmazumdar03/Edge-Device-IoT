@@ -2,6 +2,11 @@
 # Edge Device Orchestrator
 # Runs forever on the Raspberry Pi as a background service
 
+import os, sys
+from os.path import dirname, join, abspath
+parent_dir_path = abspath(join(dirname(__file__), '..'))
+sys.path.insert(0, parent_dir_path)
+
 import time
 import logging
 
