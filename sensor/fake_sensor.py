@@ -17,7 +17,7 @@ class FakeSensor(BaseSensor):
 
     def read(self) -> dict:
         return {
-            "heart_rate": random.randint(60, 100),
-            "spo2": random.randint(95, 100)
+            "heart_rate": random.randint(58, 105),
+            "spo2": random.randint(93, 105)
         }
 

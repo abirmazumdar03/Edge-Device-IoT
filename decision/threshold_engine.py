@@ -25,5 +25,5 @@ def evaluate(vitals: dict) -> dict:
         if spo2 < THRESHOLDS["spo2"]["min"]:
             return {"status": "CRITICAL", "reason": "LOW_SPO2"}
 
-    return {"status": "NORMAL", "reason": None}
+    return {"status": "NORMAL", "reason": "ALL_VITALS_NORMAL"}
 

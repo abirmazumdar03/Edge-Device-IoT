@@ -10,12 +10,12 @@ sys.path.insert(0, parent_dir_path)
 import time
 import logging
 
+from Crypto.PublicKey import ECC
 from sensor.fake_sensor import FakeSensor
 from decision.threshold_engine import evaluate
 from envelope.builder import build_plaintext
 from crypto.encryptor import encrypt_payload
 from crypto.key_wrap import wrap_aes_key
-from crypto.dev_doctor_keys import generate_doctor_keypair
 from envelope.final_envelope import build_final_envelope
 from network.transmitter import send_envelope
 
@@ -39,14 +39,16 @@ def initialize():
 
     sensor = FakeSensor()
 
-    # DEV ONLY: doctor keypair
-    # (Later replaced by AWS KMS public key)
-    doctor_keys = generate_doctor_keypair()
+    kms_pub_string="""-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAHdPsGUxaSwhhIuH1sep3bg5tZbb
+uon4xlPowOq851pm/UPpvz7joOBwkh9orDvlXcmvFGwBjvZKtllMSC0AoA==
+-----END PUBLIC KEY-----"""
+    
+    kms_public_key = ECC.import_key(kms_pub_string)
 
     logging.info("Edge device initialized successfully")
 
-    return sensor, doctor_keys["public_key"]
-
+    return sensor, kms_public_key
 
 # =========================
 # Main Forever Loop
@@ -78,7 +80,7 @@ def run():
             envelope = build_final_envelope(
                 encrypted_payload=encrypted,
                 wrapped_key=wrapped_key,
-                alert=(decision["status"] == "CRITICAL")
+                alert=(bool)(decision["status"] == "CRITICAL")
             )
 
             # 7. Transmit (blind send)
