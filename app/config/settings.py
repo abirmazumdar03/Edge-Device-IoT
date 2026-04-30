@@ -41,7 +41,7 @@ class DeviceSettings(BaseModel):
     def inspect_device_id(cls, values):
         if values is None:
             raise ValueError("Invalid credentials detected in device_id")
-        values = values.strip()  # ADD THIS TO
+        #values = values.strip()  # ADD THIS TO
         if(("pi-edge" not in values) or len(values)!=11):
             raise ValueError("Unauthorized Device Found")
         
@@ -58,8 +58,7 @@ try:
         device_id=os.getenv("DEVICE_ID"),
         public_key=os.getenv("PUBLIC_KEY")
     )
-    #device_settings.upload_uri="https://secure-e2ee-health-data-pipeline.onrender.com/api/v1/ingest"
-    device_settings.upload_uri="http://127.0.0.1:5000/api/v1/ingest"
+    device_settings.upload_uri="https://secure-e2ee-health-data-pipeline.onrender.com/api/v1/ingest"
     """print(device_settings.upload_uri)
     print(repr(device_settings.upload_uri))
     print(device_settings.public_key)"""
