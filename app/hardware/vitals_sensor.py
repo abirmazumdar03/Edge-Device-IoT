@@ -1,7 +1,7 @@
 import random
 import time
 from app.hardware.base_sensor import BaseSensor
-from config.settings import device_settings
+from app.config.settings import device_settings
 
 class FakeVitalsSensor(BaseSensor):
     """

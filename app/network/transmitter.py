@@ -2,7 +2,7 @@ import requests
 import json
 from typing import Any
 from app.models.schemas import SecureHealthPacket
-from config.settings import device_settings
+from app.config.settings import device_settings
 
 class DataTransmitter:
     """

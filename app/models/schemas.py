@@ -7,7 +7,7 @@ class HealthVitals(BaseModel):
     Validation ensures we don't encrypt glitchy data.
     """
     heart_rate: int = Field(..., gt=30, lt=220)  # Must be a realistic human pulse
-    spo2: int = Field(..., ge=70, le=100)        # Valid oxygen saturation range
+    spo2: float = Field(..., ge=70, le=100)        # Valid oxygen saturation range
 
 # 2. Agreement Part A: The Metadata Header
 class PacketMeta(BaseModel):
